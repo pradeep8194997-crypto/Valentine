@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Survival Test 😏</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 80px;
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: #fff;
+      overflow: hidden;
+    }
+    button {
+      font-size: 20px;
+      padding: 14px 32px;
+      margin: 20px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    #yes {
+      background: #2ecc71;
+    }
+    #no {
+      background: #000;
+      color: #fff;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+<p>(Wrong answer detected 👀)</p>
+
+<button id="yes" onclick="yesClicked()">YES ❤️</button>
+<button id="no" onclick="noClicked()">NO 💀</button>
+
+<script>
+  let noCount = 0;
+  const noBtn = document.getElementById("no");
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <h1>Correct answer 😌❤️</h1>
+      <h2>You have elite taste 🔥</h2>
+      <p>Valentine status: LOCKED IN 💕</p>
+      <h3>— Pradeep 😎</h3>
+    `;
+  }
+
+  function savageAlert(msg) {
+    alert(msg);
+  }
+
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function noClicked() {
+    noCount++;
+
+    if (noCount === 1) {
+      savageAlert("Are you SURE? 🤨\nThis is a once-in-a-lifetime offer.");
+      moveNo();
+    } 
+    else if (noCount === 2) {
+      savageAlert("Second time? 😐\nBold… for someone standing this close to happiness.");
+      moveNo();
+    } 
+    else if (noCount === 3) {
+      savageAlert("Wow. THREE NOs? 💀\nYou fear commitment AND joy?");
+      moveNo();
+    } 
+    else {
+      document.body.innerHTML = `
+        <h1>Test failed 🤡</h1>
+        <h2>Emotional damage detected 💔</h2>
+        <p>Auto-correcting your decision…</p>
+      `;
+      setTimeout(yesClicked, 2500);
+    }
+  }
+
+  /* Mobile swipe / hover trap */
+  document.addEventListener("touchstart", function(e) {
+    const touch = e.touches[0];
+    const rect = noBtn.getBoundingClientRect();
+    if (
+      touch.clientX > rect.left - 30 &&
+      touch.clientX < rect.right + 30 &&
+      touch.clientY > rect.top - 30 &&
+      touch.clientY < rect.bottom + 30
+    ) {
+      moveNo();
+    }
+  });
+</script>
+
+</body>
+</html>
